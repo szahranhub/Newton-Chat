@@ -14,7 +14,7 @@
     <div class="setup-intro">
       <div class="eyebrow">WORKSPACE SETUP</div>
       <h1>Connect your channels</h1>
-      <p>Set up your store and messaging channels. Credentials stay in Vercel; this page only checks whether the required services are configured.</p>
+      <p>Connect a store, then authorize your Meta business account to discover its Facebook Pages, linked Instagram accounts, and available WhatsApp numbers.</p>
     </div>
 
     <section class="readiness-card" aria-live="polite">
@@ -33,23 +33,27 @@
           <div class="shop-input-row"><input id="shopDomain" name="shop" autocomplete="url" placeholder="your-store.myshopify.com" required><button id="shopifyConnect" type="submit" disabled>Connect store</button></div>
           <small id="shopifyHelp">Add Shopify credentials, a database, and an encryption key to enable connection.</small>
         </form>
-        <details class="setup-details"><summary>Shopify app settings</summary><div class="detail-body"><p>Add this callback URL to your Shopify app:</p><code>https://newton-chat.vercel.app/auth/callback</code><p>Required variables: <b>SHOPIFY_API_KEY</b>, <b>SHOPIFY_API_SECRET</b>, <b>TOKEN_ENCRYPTION_KEY</b>, <b>DATABASE_URL</b>, and <b>APP_URL</b>.</p></div></details>
+        <details class="setup-details"><summary>Shopify app settings</summary><div class="detail-body"><p>Add this callback URL to your Shopify app:</p><code>https://newton-chat.vercel.app/auth/callback</code><p>Required variables: <b>SHOPIFY_API_KEY</b>, <b>SHOPIFY_API_SECRET</b>, <b>TOKEN_ENCRYPTION_KEY</b>, <b>FIREBASE_PROJECT_ID</b>, <b>FIREBASE_SERVICE_ACCOUNT_JSON</b>, and <b>APP_URL</b>.</p></div></details>
       </article>
 
       <article class="setup-card">
         <div class="card-top"><span class="channel-icon whatsapp-icon">◉</span><span class="status-pill" data-status="whatsapp">Checking</span></div>
         <h3>WhatsApp</h3>
-        <p>Configure Meta credentials for the WhatsApp Cloud API.</p>
-        <a class="card-action" href="https://vercel.com/newton-f1fe/newton-chat/settings/environment-variables" target="_blank" rel="noopener">Configure in Vercel <span>↗</span></a>
-        <details class="setup-details"><summary>Required configuration</summary><div class="detail-body"><p>Set <b>META_APP_SECRET</b>, <b>META_VERIFY_TOKEN</b>, <b>META_ACCESS_TOKEN</b>, and <b>WHATSAPP_PHONE_NUMBER_ID</b>.</p><p>Webhook URL: <code>https://newton-chat.vercel.app/webhooks/meta</code></p><p class="callout">Outbound WhatsApp scaffolding is present. Inbound webhook events are not yet saved into conversations.</p></div></details>
+        <p>Authorize Meta once to discover WhatsApp business numbers and store encrypted credentials.</p>
+        <p class="callout">WhatsApp messaging still needs Meta’s webhook configuration before inbound messages appear in the inbox.</p>
       </article>
 
       <article class="setup-card">
         <div class="card-top"><span class="channel-icon meta-icon">f</span><span class="status-pill" data-status="meta">Checking</span></div>
         <h3>Instagram &amp; Messenger</h3>
-        <p>Meta app credentials are required for signed webhooks. OAuth, page selection, and inbound conversation syncing still need implementation.</p>
-        <a class="card-action" href="https://vercel.com/newton-f1fe/newton-chat/settings/environment-variables" target="_blank" rel="noopener">Configure Meta credentials <span>↗</span></a>
-        <details class="setup-details"><summary>Webhook details</summary><div class="detail-body"><p>Callback URL: <code>https://newton-chat.vercel.app/webhooks/meta</code></p><p>Verify token: the value you choose for <b>META_VERIFY_TOKEN</b>.</p><p class="callout">The current handler verifies requests and acknowledges events; it does not create inbox records yet.</p></div></details>
+        <p>Authorize Facebook to find Pages and their linked professional Instagram accounts.</p>
+        <a class="card-action" href="https://vercel.com/newton-f1fe/newton-chat/settings/environment-variables" target="_blank" rel="noopener">Configure Meta app in Vercel <span>↗</span></a>
+        <form id="metaForm" class="shop-form">
+          <label for="metaShopDomain">Shop domain to connect</label>
+          <div class="shop-input-row"><input id="metaShopDomain" name="shop" autocomplete="url" placeholder="your-store.myshopify.com" required><button id="metaConnect" type="submit" disabled>Connect Meta</button></div>
+          <small id="metaHelp">Configure Meta and Firebase first. Credentials are stored encrypted in Firestore.</small>
+        </form>
+        <details class="setup-details"><summary>Meta app settings</summary><div class="detail-body"><p>OAuth callback URL: <code>https://newton-chat.vercel.app/auth/meta/callback</code></p><p>Set <b>META_APP_ID</b>, <b>META_APP_SECRET</b>, <b>APP_URL</b>, Firebase credentials, and <b>TOKEN_ENCRYPTION_KEY</b> in Vercel.</p><p>Meta must approve the messaging permissions for businesses outside your app roles. WhatsApp onboarding may also require Meta Business Login / Embedded Signup configuration.</p><p>Webhook URL: <code>https://newton-chat.vercel.app/webhooks/meta</code>. Inbound messages are not yet saved into conversations.</p></div></details>
       </article>
 
       <article class="setup-card unavailable-card">
@@ -77,8 +81,8 @@
       </article>
       <article class="setup-card compact-card database-card">
         <div class="card-top"><span class="channel-icon db-icon">▤</span><span class="status-pill" data-status="database">Checking</span></div>
-        <h3>Database</h3><p>PostgreSQL stores Shopify installation state and OAuth tokens.</p>
-        <div class="small-requirement">Set <b>DATABASE_URL</b> in Vercel and apply <code>schema.sql</code> before connecting a store.</div>
+        <h3>Database</h3><p>Firestore stores installation state and encrypted channel tokens.</p>
+        <div class="small-requirement">Set <b>FIREBASE_PROJECT_ID</b> and <b>FIREBASE_SERVICE_ACCOUNT_JSON</b> in Vercel. Database region: <b>nam5</b>.</div>
       </article>
     </section>
 

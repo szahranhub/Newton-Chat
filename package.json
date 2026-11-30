@@ -2,7 +2,7 @@
   "name": "relay-shopify-inbox",
   "private": true,
   "type": "module",
-  "scripts": { "start": "node --env-file=.env local.mjs", "db:migrate": "node --env-file=.env migrate.mjs" },
+  "scripts": { "start": "node --env-file=.env local.mjs" },
   "engines": { "node": ">=20" },
-  "dependencies": { "pg": "^8.13.1", "@google-cloud/vertexai": "^1.10.0" }
+  "dependencies": { "firebase-admin": "^13.5.0", "@google-cloud/vertexai": "^1.10.0" }
 }
