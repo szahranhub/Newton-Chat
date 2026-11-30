@@ -18,6 +18,12 @@ Still required for production: normalize and persist inbound channel events, fin
 
 For local development, install Node 20+, PostgreSQL, and dependencies with `npm install`; create a database, copy `.env.example` to `.env`, fill the required values, apply `schema.sql` with `npm run db:migrate`, then run `npm start`. Open `http://localhost:3000`.
 
+## Channel setup
+
+Open `/setup.html` from the settings button in the inbox to see database and channel readiness. The page never accepts or displays API secrets; configure those in the deployment environment. Shopify OAuth can start from this page after the Shopify app keys, `APP_URL`, database, schema, and 32-byte encryption key are ready. Add `https://<your-domain>/auth/callback` to the Shopify app's allowed redirect URLs.
+
+WhatsApp currently has outbound API scaffolding and Meta webhook signature verification, but incoming events are not yet stored as inbox conversations. Instagram/Messenger OAuth and account selection, email, and storefront chat are not implemented. Treat the inbox data as sample data until those paths and persistent inbox loading are completed.
+
 ## Deploy to Vercel
 
 The app is configured as a Vercel Node serverless function with static frontend assets. Import this repository into Vercel, set the environment variables from `.env.example` in Project Settings, and deploy. Use a hosted PostgreSQL database and run `npm run db:migrate` once with the production `DATABASE_URL` before accepting traffic. Set `APP_URL` to the production domain and register `/auth/callback` and `/webhooks/meta` with their providers. Do not commit `.env` or credentials.
