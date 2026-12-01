@@ -92,8 +92,8 @@
     <section class="optional-grid">
       <article class="setup-card compact-card">
         <div class="card-top"><span class="channel-icon db-icon">♙</span><span class="card-tools"><button class="guide-trigger" type="button" data-guide="agents">Guide</button><span class="status-pill status-muted">Workspace access</span></span></div>
-        <h3>Agent sign-in</h3><p>Agents use Firebase email/password sign-in. Create agent accounts in Firebase Authentication and add their email addresses to the workspace allowlist.</p>
-        <div class="small-requirement">Agent accounts and workspace access still need an administrator to configure Firebase Authentication and the server-side workspace allowlist.</div>
+        <h3>Agent sign-in</h3><p>Agents sign in with Firebase email and password. Email/Password is enabled for the registered Newton Chat web app.</p>
+        <div class="small-requirement">The first administrator can be created from the sign-in page after the server has connected to Firestore. Additional agent accounts are created in Firebase Authentication and granted workspace access by an administrator.</div>
       </article>
       <article class="setup-card compact-card">
         <div class="card-top"><span class="channel-icon ai-icon">✧</span><span class="card-tools"><button class="guide-trigger" type="button" data-guide="vertex">Guide</button><span class="status-pill" data-status="vertex">Checking</span></span></div>
@@ -102,12 +102,12 @@
       </article>
       <article class="setup-card compact-card database-card">
         <div class="card-top"><span class="channel-icon db-icon">▤</span><span class="card-tools"><button class="guide-trigger" type="button" data-guide="database">Guide</button><span class="status-pill" data-status="database">Checking</span></span></div>
-        <h3>Database</h3><p>Firestore stores installation state and encrypted channel tokens.</p>
-        <div class="small-requirement">Initial database attachment requires server-side Firebase credentials. Once connected, channel settings and encrypted tokens are managed here.</div>
+        <h3>Database</h3><p>The existing default Firestore database in <code>nam5</code> stores installation state, inbox data, and encrypted channel credentials.</p>
+        <div class="small-requirement">The server connects with Firebase Admin. Keep its private service identity and token encryption key in the server runtime; these credentials cannot be entered into the browser app safely.</div>
       </article>
     </section>
 
-    <footer class="setup-footer"><span>Channel credentials entered here are encrypted before they are stored. Initial database and encryption bootstrap remain server-side.</span><a href="/">Return to inbox</a></footer>
+    <footer class="setup-footer"><span>Channel credentials entered here are encrypted before they are stored. Firebase web configuration is included in the app; private Admin credentials and the encryption key stay in the server runtime.</span><a href="/">Return to inbox</a></footer>
   </main>
   <script src="setup.js"></script>
 </body>
