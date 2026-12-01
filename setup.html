@@ -61,11 +61,18 @@
         <details class="setup-details"><summary>Meta app settings</summary><div class="detail-body"><p>OAuth callback URL: <code>https://newton-chat.vercel.app/auth/meta/callback</code></p><p>Enter the Meta App ID and App Secret above. Set <b>SETUP_ADMIN_TOKEN</b>, <b>APP_URL</b>, Firebase credentials, and <b>TOKEN_ENCRYPTION_KEY</b> in Vercel.</p><p>Meta must approve the messaging permissions for businesses outside your app roles. WhatsApp onboarding may also require Meta Business Login / Embedded Signup configuration.</p><p>Webhook URL: <code>https://newton-chat.vercel.app/webhooks/meta</code>. Subscribe to Page feed, Instagram comments, and WhatsApp messages. Incoming events are saved to the live inbox. Comment replies require Meta comment permissions and app review.</p></div></details>
       </article>
 
-      <article class="setup-card unavailable-card">
-        <div class="card-top"><span class="channel-icon email-icon">✉</span><span class="card-tools"><button class="guide-trigger" type="button" data-guide="email">Guide</button><span class="status-pill status-muted">Not available yet</span></span></div>
-        <h3>Email</h3>
-        <p>Email inbox connection and sending are not implemented yet.</p>
-        <span class="card-note">Setup will appear here when an email provider is supported.</span>
+      <article class="setup-card" id="emailCard">
+        <div class="card-top"><span class="channel-icon email-icon">✉</span><span class="card-tools"><button class="guide-trigger" type="button" data-guide="email">Guide</button><span class="status-pill" data-status="email">Checking</span></span></div>
+        <h3>Email delivery settings</h3>
+        <p>Save your Resend sender details and API key here. The key is encrypted in Firestore and never shown again.</p>
+        <form id="emailSettingsForm" class="shop-form">
+          <label for="emailFrom">Verified sender email</label><input id="emailFrom" type="email" autocomplete="email" placeholder="support@yourdomain.com" required>
+          <label for="emailFromName">Sender name</label><input id="emailFromName" autocomplete="organization" placeholder="Your store support">
+          <label for="emailReplyTo">Reply-to address (optional)</label><input id="emailReplyTo" type="email" autocomplete="email" placeholder="support@yourdomain.com">
+          <label for="emailApiKey">Resend API key</label><input id="emailApiKey" type="password" autocomplete="new-password" placeholder="re_…">
+          <button type="submit">Save email settings</button><small id="emailSettingsHelp">Sign in as a workspace administrator to save. The API key is only required the first time or when replacing it.</small>
+        </form>
+        <details class="setup-details"><summary>Email provider setup</summary><div class="detail-body"><p>Create an API key and verify your sending domain in <a href="https://resend.com/domains" target="_blank" rel="noopener">Resend</a>, then enter the sender email and key above.</p><p>These settings store outbound delivery configuration. Incoming email and sending replies from the inbox are not enabled yet.</p></div></details>
       </article>
 
       <article class="setup-card unavailable-card">
