@@ -64,7 +64,7 @@ async function saveEmailSettings(req,res){
  const agent=await requireAdmin(req);
  if(!db||!key||key.length!==32)return reply(res,503,{error:'Firebase and the encryption key must be configured first'});
  const data=await json(req),fromEmail=String(data.fromEmail||'').trim().toLowerCase(),fromName=String(data.fromName||'').trim(),replyTo=String(data.replyTo||'').trim().toLowerCase(),apiKey=String(data.apiKey||'').trim();
- const validEmail=value=>/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value);
+ const validEmail=value=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
  if(!validEmail(fromEmail)||fromName.length>100||replyTo&&!validEmail(replyTo))return reply(res,400,{error:'Enter a valid sender email, optional sender name, and optional reply-to address'});
  if(apiKey&&apiKey.length<12)return reply(res,400,{error:'Enter a valid Resend API key'});
  const ref=db.collection('settings').doc('integrations'),snap=await ref.get(),existing=snap.data()||{};
