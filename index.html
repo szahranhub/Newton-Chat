@@ -8,22 +8,23 @@
   <div class="app-shell">
     <aside class="rail">
       <div class="brand-mark">r</div>
-      <button class="rail-button active" title="Inbox">▤</button><button class="rail-button" title="Campaigns">◉</button><button class="rail-button" title="Automation">⌘</button><button class="rail-button" title="Reports">▥</button>
+      <button class="rail-button active" data-page="inbox" title="Inbox" aria-label="Inbox">▤</button><button class="rail-button" data-page="campaigns" title="Campaigns" aria-label="Campaigns">◉</button><button class="rail-button" data-page="automation" title="Automation" aria-label="Automation">⌘</button><button class="rail-button" data-page="reports" title="Reports" aria-label="Reports">▥</button>
       <div class="rail-bottom"><button class="rail-button" id="openSetup" title="Channel setup">⚙</button><div class="avatar small">JD</div></div>
     </aside>
     <main class="workspace">
-      <header class="topbar"><div><div class="eyebrow">NORTHSTAR GOODS <span class="live-dot"></span></div><h1>Inbox <span class="open-count">12 open</span></h1></div><div class="top-actions"><span class="team-presence"><i></i> 4 online</span><button class="icon-button" title="Search">⌕</button><button class="new-conversation" id="newConversation">＋ <span>New conversation</span></button><button class="avatar">JD</button></div></header>
+      <header class="topbar"><div><div class="eyebrow">NORTHSTAR GOODS <span class="live-dot"></span></div><h1>Inbox <span class="open-count">6 open</span><span class="sample-label">SAMPLE DATA</span></h1></div><div class="top-actions"><span class="team-presence"><i></i> 4 online</span><button class="icon-button" title="Focus conversation search">⌕</button><button class="new-conversation" id="newConversation">＋ <span>New conversation</span></button><button class="avatar" aria-label="Agent menu">JD</button></div></header>
       <section class="inbox-layout">
         <aside class="conversation-pane">
           <div class="inbox-head"><div><h2>Conversations</h2><span class="muted">A calm place to catch up.</span></div><button class="compose" aria-label="Compose">＋</button></div>
           <div class="search"><span>⌕</span><input id="search" placeholder="Search conversations"></div>
-          <nav class="filters"><button class="filter active" data-filter="all">All <b>12</b></button><button class="filter" data-filter="mine">Mine</button><button class="filter" data-filter="unassigned">Unassigned <b>3</b></button></nav>
+          <nav class="filters"><button class="filter active" data-filter="all">All <b>6</b></button><button class="filter" data-filter="mine">Mine</button><button class="filter" data-filter="unassigned">Unassigned <b>2</b></button></nav>
           <div class="channel-filter"><label for="channelFilter">CHANNELS</label><select id="channelFilter"><option value="all">All channels</option><option>Instagram</option><option>WhatsApp</option><option>Facebook</option><option>Email</option><option>Store chat</option></select></div>
           <div class="conversation-list" id="conversationList"></div>
         </aside>
         <section class="thread-pane" id="threadPane"></section>
         <aside class="customer-pane" id="customerPane"></aside>
       </section>
+      <section class="section-view" id="sectionView" hidden></section>
     </main>
   </div>
   <div class="toast" id="toast"></div>
