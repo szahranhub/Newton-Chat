@@ -75,10 +75,10 @@ async function saveEmailSettings(req,res){
 
 async function setupStatus(){
  const database={configured:Boolean(firebaseProjectId&&firebaseCredentialsConfigured),connected:false,schemaReady:false};
- let shopifyConnected=false,metaConnected=false,instagramConnected=false,whatsappConnected=false,emailSettingsConfigured=false;
+ let shopifyConnected=false,metaConnected=false,instagramConnected=false,whatsappConnected=false,emailSettingsConfigured=false,emailSettings={};
  if(db){
   try{
-   const integrationSnap=await db.collection('settings').doc('integrations').get();emailSettingsConfigured=Boolean(integrationSnap.data()?.emailApiKeyEnc);
+   const integrationSnap=await db.collection('settings').doc('integrations').get(),emailConfig=integrationSnap.data()||{};emailSettingsConfigured=Boolean(emailConfig.emailApiKeyEnc);emailSettings={fromEmail:emailConfig.emailFrom||'',fromName:emailConfig.emailFromName||'',replyTo:emailConfig.emailReplyTo||''};
    const shops=await db.collection('shops').limit(50).get();
    database.connected=true;database.schemaReady=true;
    for(const doc of shops.docs){
@@ -97,7 +97,7 @@ async function setupStatus(){
   meta:{configured:metaConfigured,connected:metaConnected},
   whatsapp:{configured:metaConfigured,connected:whatsappConnected},
   instagram:{configured:metaConfigured,connected:instagramConnected},
-  email:{available:false,settingsConfigured:emailSettingsConfigured},
+  email:{available:false,settingsConfigured:emailSettingsConfigured,...emailSettings},
   storefront:{available:false},
   vertex:{configured:Boolean(env.GOOGLE_CLOUD_PROJECT)},
   agents:{configured:Boolean(env.FIREBASE_WEB_API_KEY&&env.RELAY_AGENT_EMAILS),allowlistCount:(env.RELAY_AGENT_EMAILS||'').split(',').filter(Boolean).length},
