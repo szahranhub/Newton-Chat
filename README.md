@@ -12,7 +12,7 @@ Current prototype: a responsive shared inbox with channel labels, conversation s
 
 Added Firebase email/password agent sign-in with an email allowlist, a Shopify-domain allowlist, authenticated inbox APIs, Firestore-backed conversation/message loading, signed inbound webhook normalization for WhatsApp, Messenger, Instagram DMs, Facebook Page comments, and Instagram comments. Agents can reply to DMs during the customer-service window and post public replies to supported comments. The UI uses sample conversations when workspace sign-in is not configured.
 
-Still required: order/customer synchronization, Shopify order actions, email/storefront channels, channel delivery receipts, approved WhatsApp templates and consent-aware campaigns, automation execution, privacy redaction handling, and Shopify Flow. Meta webhook subscriptions and app review must be configured before real events arrive.
+Shopify customers and the latest 500 orders per store can be synced by workspace admins using the authenticated sync endpoint. The WhatsApp templates page provides editable starter examples for order confirmation, abandoned checkout, COD verification, fulfillment, and post-delivery feedback. Workspace admins can submit templates to Meta for review; Meta decides approval. These recipes are drafts and do not trigger messages yet. Still required: incremental Shopify sync, order actions, email/storefront channels, delivery receipts, consent-aware campaigns, automation execution, privacy redaction handling, and Shopify Flow. Meta webhook subscriptions and app review must be configured before real events arrive.
 
 ## Run the prototype
 
@@ -20,7 +20,7 @@ For local development, install Node 20+ and dependencies with `npm install`, cop
 
 ## Channel setup
 
-Open `/setup.html` from the settings button in the inbox to see database and channel readiness. Firestore must be configured with `FIREBASE_PROJECT_ID` and server-only `FIREBASE_SERVICE_ACCOUNT_JSON`. For agent access, set `FIREBASE_WEB_API_KEY`, create accounts in Firebase Authentication, list agent emails in `RELAY_AGENT_EMAILS`, and list installed domains (without protocol) in `RELAY_ALLOWED_SHOPS`. Add `https://<your-domain>/auth/callback` to Shopify's allowed redirect URLs and configure `SETUP_ADMIN_TOKEN` before saving Meta credentials.
+Open `/setup.html` from the settings button in the inbox to see database and channel readiness. Firestore must be configured with `FIREBASE_PROJECT_ID` and server-only `FIREBASE_SERVICE_ACCOUNT_JSON`. For agent access, set `FIREBASE_WEB_API_KEY`, create accounts in Firebase Authentication, list agent emails in `RELAY_AGENT_EMAILS`, and admin emails in `RELAY_ADMIN_EMAILS`, and list installed domains (without protocol) in `RELAY_ALLOWED_SHOPS`. Add `https://<your-domain>/auth/callback` to Shopify's allowed redirect URLs and configure `SETUP_ADMIN_TOKEN` before saving Meta credentials.
 
 Meta authorization discovers Pages, linked professional Instagram accounts, and WhatsApp business phone numbers. Subscribe to the Page `feed` field, Instagram `comments` field, and WhatsApp `messages` field in Meta Developer settings before expecting live events. Comment ingestion/replies require the relevant Meta permissions and app review; configure Page and Instagram webhook subscriptions for every connected account. Meta App Review and business verification may be required. When agent sign-in is configured, the inbox reads and writes Firestore data; otherwise it stays in sample mode.
 
