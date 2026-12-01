@@ -59,3 +59,16 @@ document.querySelector('#metaForm').addEventListener('submit',event=>{
  if(!/^[a-z0-9][a-z0-9-]*\.myshopify\.com$/.test(domain)){document.querySelector('#metaHelp').textContent='Enter a valid store domain such as your-store.myshopify.com.';return}
  location.assign(`/auth/meta?shop=${encodeURIComponent(domain)}`);
 });
+document.querySelector('#metaCredentialsForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const help=document.querySelector('#metaCredentialsHelp');
+ help.textContent='Saving encrypted credentials…';
+ try{
+  const response=await fetch('/api/setup/meta',{method:'POST',headers:{'content-type':'application/json','x-setup-token':document.querySelector('#setupToken').value},body:JSON.stringify({appId:document.querySelector('#metaAppId').value.trim(),appSecret:document.querySelector('#metaAppSecret').value})});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||'Could not save Meta credentials.');
+  document.querySelector('#metaAppSecret').value='';document.querySelector('#setupToken').value='';
+  help.textContent='Meta credentials saved encrypted. You can now connect a store account.';
+  loadSetup();
+ }catch(error){help.textContent=error.message}
+});

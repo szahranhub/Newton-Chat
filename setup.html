@@ -47,13 +47,18 @@
         <div class="card-top"><span class="channel-icon meta-icon">f</span><span class="status-pill" data-status="meta">Checking</span></div>
         <h3>Instagram &amp; Messenger</h3>
         <p>Authorize Facebook to find Pages and their linked professional Instagram accounts.</p>
-        <a class="card-action" href="https://vercel.com/newton-f1fe/newton-chat/settings/environment-variables" target="_blank" rel="noopener">Configure Meta app in Vercel <span>↗</span></a>
+        <form id="metaCredentialsForm" class="shop-form">
+          <label for="metaAppId">Meta App ID</label><input id="metaAppId" autocomplete="off" required>
+          <label for="metaAppSecret">Meta App Secret</label><input id="metaAppSecret" type="password" autocomplete="new-password" required>
+          <label for="setupToken">Setup admin token</label><input id="setupToken" type="password" autocomplete="new-password" required>
+          <button type="submit">Save Meta credentials</button><small id="metaCredentialsHelp">Secrets are encrypted in Firestore and never displayed again. Configure SETUP_ADMIN_TOKEN in Vercel to authorize saves.</small>
+        </form>
         <form id="metaForm" class="shop-form">
           <label for="metaShopDomain">Shop domain to connect</label>
           <div class="shop-input-row"><input id="metaShopDomain" name="shop" autocomplete="url" placeholder="your-store.myshopify.com" required><button id="metaConnect" type="submit" disabled>Connect Meta</button></div>
           <small id="metaHelp">Configure Meta and Firebase first. Credentials are stored encrypted in Firestore.</small>
         </form>
-        <details class="setup-details"><summary>Meta app settings</summary><div class="detail-body"><p>OAuth callback URL: <code>https://newton-chat.vercel.app/auth/meta/callback</code></p><p>Set <b>META_APP_ID</b>, <b>META_APP_SECRET</b>, <b>APP_URL</b>, Firebase credentials, and <b>TOKEN_ENCRYPTION_KEY</b> in Vercel.</p><p>Meta must approve the messaging permissions for businesses outside your app roles. WhatsApp onboarding may also require Meta Business Login / Embedded Signup configuration.</p><p>Webhook URL: <code>https://newton-chat.vercel.app/webhooks/meta</code>. Inbound messages are not yet saved into conversations.</p></div></details>
+        <details class="setup-details"><summary>Meta app settings</summary><div class="detail-body"><p>OAuth callback URL: <code>https://newton-chat.vercel.app/auth/meta/callback</code></p><p>Enter the Meta App ID and App Secret above. Set <b>SETUP_ADMIN_TOKEN</b>, <b>APP_URL</b>, Firebase credentials, and <b>TOKEN_ENCRYPTION_KEY</b> in Vercel.</p><p>Meta must approve the messaging permissions for businesses outside your app roles. WhatsApp onboarding may also require Meta Business Login / Embedded Signup configuration.</p><p>Webhook URL: <code>https://newton-chat.vercel.app/webhooks/meta</code>. Inbound messages are not yet saved into conversations.</p></div></details>
       </article>
 
       <article class="setup-card unavailable-card">
