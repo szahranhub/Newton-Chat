@@ -17,6 +17,17 @@ if(firebaseProjectId&&firebaseCredentialsConfigured){
   db=getFirestore(firebaseApp);
  }catch(error){console.error('Firebase Admin initialization failed',error.message)}
 }
+const FIRESTORE_SCHEMA_VERSION=1;
+async function initializeFirestore(){
+ if(!db)return;
+ const ref=db.collection('settings').doc('system');
+ await db.runTransaction(async tx=>{
+  const snap=await tx.get(ref);
+  if(!snap.exists)tx.create(ref,{schemaVersion:FIRESTORE_SCHEMA_VERSION,createdAt:new Date()});
+  else if((snap.data().schemaVersion||0)<FIRESTORE_SCHEMA_VERSION)tx.set(ref,{schemaVersion:FIRESTORE_SCHEMA_VERSION,migratedAt:new Date()},{merge:true});
+ });
+}
+await initializeFirestore().catch(error=>console.error('Firestore initialization failed',error.message));
 const port = Number(env.PORT || 3000);
 const root = new URL('.', import.meta.url).pathname;
 const scopes = (env.SHOPIFY_SCOPES || 'read_customers,read_orders,read_products').split(',').map(x=>x.trim()).filter(Boolean);
