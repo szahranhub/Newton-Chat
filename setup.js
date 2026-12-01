@@ -16,6 +16,7 @@ async function loadSetup(){
   setStatus('meta',status.meta?.connected?'connected':status.meta?.configured?'ready':'missing',status.meta?.connected?'Meta account connected':status.meta?.configured?'Ready to connect':'Needs setup');
   setStatus('whatsapp',status.whatsapp?.connected?'connected':status.whatsapp?.configured?'ready':'missing',status.whatsapp?.connected?'Number discovered':status.whatsapp?.configured?'Ready to connect':'Needs setup');
   setStatus('email',status.email?.settingsConfigured?'connected':'missing',status.email?.settingsConfigured?'Settings saved':'Setup email');
+  if(document.activeElement?.form?.id!=='emailSettingsForm'){document.querySelector('#emailFrom').value=status.email?.fromEmail||'';document.querySelector('#emailFromName').value=status.email?.fromName||'';document.querySelector('#emailReplyTo').value=status.email?.replyTo||'';}
   const metaConnect=document.querySelector('#metaConnect');
   metaConnect.disabled=!status.meta?.configured;
   if(status.meta?.connected)metaConnect.textContent='Reconnect Meta';
