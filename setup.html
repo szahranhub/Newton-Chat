@@ -40,7 +40,7 @@
         <div class="card-top"><span class="channel-icon whatsapp-icon">◉</span><span class="status-pill" data-status="whatsapp">Checking</span></div>
         <h3>WhatsApp</h3>
         <p>Authorize Meta once to discover WhatsApp business numbers and store encrypted credentials.</p>
-        <p class="callout">WhatsApp messaging still needs Meta’s webhook configuration before inbound messages appear in the inbox.</p>
+        <p class="callout">Meta webhooks must be configured before live messages and comments appear in the inbox.</p>
       </article>
 
       <article class="setup-card">
@@ -58,7 +58,7 @@
           <div class="shop-input-row"><input id="metaShopDomain" name="shop" autocomplete="url" placeholder="your-store.myshopify.com" required><button id="metaConnect" type="submit" disabled>Connect Meta</button></div>
           <small id="metaHelp">Configure Meta and Firebase first. Credentials are stored encrypted in Firestore.</small>
         </form>
-        <details class="setup-details"><summary>Meta app settings</summary><div class="detail-body"><p>OAuth callback URL: <code>https://newton-chat.vercel.app/auth/meta/callback</code></p><p>Enter the Meta App ID and App Secret above. Set <b>SETUP_ADMIN_TOKEN</b>, <b>APP_URL</b>, Firebase credentials, and <b>TOKEN_ENCRYPTION_KEY</b> in Vercel.</p><p>Meta must approve the messaging permissions for businesses outside your app roles. WhatsApp onboarding may also require Meta Business Login / Embedded Signup configuration.</p><p>Webhook URL: <code>https://newton-chat.vercel.app/webhooks/meta</code>. Inbound messages are not yet saved into conversations.</p></div></details>
+        <details class="setup-details"><summary>Meta app settings</summary><div class="detail-body"><p>OAuth callback URL: <code>https://newton-chat.vercel.app/auth/meta/callback</code></p><p>Enter the Meta App ID and App Secret above. Set <b>SETUP_ADMIN_TOKEN</b>, <b>APP_URL</b>, Firebase credentials, and <b>TOKEN_ENCRYPTION_KEY</b> in Vercel.</p><p>Meta must approve the messaging permissions for businesses outside your app roles. WhatsApp onboarding may also require Meta Business Login / Embedded Signup configuration.</p><p>Webhook URL: <code>https://newton-chat.vercel.app/webhooks/meta</code>. Subscribe to Page feed, Instagram comments, and WhatsApp messages. Incoming events are saved to the live inbox. Comment replies require Meta comment permissions and app review.</p></div></details>
       </article>
 
       <article class="setup-card unavailable-card">
@@ -78,6 +78,11 @@
 
     <div class="section-heading optional-heading"><div><h2>Optional services</h2><p>These services add features to the inbox.</p></div></div>
     <section class="optional-grid">
+      <article class="setup-card compact-card">
+        <div class="card-top"><span class="channel-icon db-icon">♙</span><span class="status-pill status-muted">Workspace access</span></div>
+        <h3>Agent sign-in</h3><p>Agents use Firebase email/password sign-in. Create agent accounts in Firebase Authentication and add their email addresses to the workspace allowlist.</p>
+        <div class="small-requirement">Set <b>FIREBASE_WEB_API_KEY</b>, <b>RELAY_AGENT_EMAILS</b>, and <b>RELAY_ALLOWED_SHOPS</b> in Vercel. Store domains are comma-separated, without https://.</div>
+      </article>
       <article class="setup-card compact-card">
         <div class="card-top"><span class="channel-icon ai-icon">✧</span><span class="status-pill" data-status="vertex">Checking</span></div>
         <h3>AI reply drafts</h3><p>Uses Vertex AI to suggest a response for an agent to review.</p>
