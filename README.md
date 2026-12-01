@@ -20,13 +20,13 @@ For local development, install Node 20+ and dependencies with `npm install`, cop
 
 ## Channel setup
 
-Open `/setup.html` from the settings button in the inbox to see database and channel readiness. Firestore must be configured with `FIREBASE_PROJECT_ID` and server-only `FIREBASE_SERVICE_ACCOUNT_JSON`. For agent access, set `FIREBASE_WEB_API_KEY`, create accounts in Firebase Authentication, list agent emails in `RELAY_AGENT_EMAILS`, and admin emails in `RELAY_ADMIN_EMAILS`, and list installed domains (without protocol) in `RELAY_ALLOWED_SHOPS`. Add `https://<your-domain>/auth/callback` to Shopify's allowed redirect URLs and configure `SETUP_ADMIN_TOKEN` before saving Meta credentials.
+Open Channel setup from the inbox to manage Shopify, Meta, and email provider settings inside Newton Chat. Shopify app credentials, Meta app credentials, the Meta webhook verify token, and Resend email settings are encrypted in Firestore. Only initial Firebase service credentials, the encryption key, and initial agent/store access remain server bootstrap settings. Add the displayed OAuth callback URL to Shopify or Meta when those providers request it.
 
 Meta authorization discovers Pages, linked professional Instagram accounts, and WhatsApp business phone numbers. Subscribe to the Page `feed` field, Instagram `comments` field, and WhatsApp `messages` field in Meta Developer settings before expecting live events. Comment ingestion/replies require the relevant Meta permissions and app review; configure Page and Instagram webhook subscriptions for every connected account. Meta App Review and business verification may be required. When agent sign-in is configured, the inbox reads and writes Firestore data; otherwise it stays in sample mode.
 
 ## Deploy to Vercel
 
-The app is configured as a Vercel Node serverless function with static frontend assets. Import this repository into Vercel, set the environment variables from `.env.example` in Project Settings, and deploy. Set `APP_URL` to the production domain and register `/auth/callback`, `/auth/meta/callback`, and `/webhooks/meta` with their providers. Do not commit `.env` or credentials.
+The app is configured as a Node serverless function with static frontend assets. Deploy it to your chosen host. Configure only the server bootstrap values from `.env.example` in the host's secret manager; Shopify, Meta, email, and webhook settings are then managed inside Newton Chat. Register `/auth/callback`, `/auth/meta/callback`, and `/webhooks/meta` with the matching external provider. Do not commit `.env` or credentials.
 
 For Vertex AI, enable Vertex AI in a Google Cloud project, provide Application Default Credentials to the server runtime (for example, a service account on the hosting platform), and set `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`, and optionally `VERTEX_MODEL`. Do not put service account credentials in browser code or commit them.
 
