@@ -25,26 +25,26 @@
     <div class="section-heading"><div><h2>Store and messaging</h2><p>Connect the channels your team uses to talk with customers.</p></div><span class="section-count" id="channelCount">—</span></div>
     <section class="channel-grid">
       <article class="setup-card" id="shopifyCard">
-        <div class="card-top"><span class="channel-icon shopify-icon">S</span><span class="status-pill" data-status="shopify">Checking</span></div>
+        <div class="card-top"><span class="channel-icon shopify-icon">S</span><span class="card-tools"><button class="guide-trigger" type="button" data-guide="shopify">Guide</button><span class="status-pill" data-status="shopify">Checking</span></span></div>
         <h3>Shopify</h3>
         <p>Authorize this app with a store. Customer and order syncing into conversations is not implemented yet.</p>
         <form id="shopifyForm" class="shop-form">
           <label for="shopDomain">Store domain</label>
           <div class="shop-input-row"><input id="shopDomain" name="shop" autocomplete="url" placeholder="your-store.myshopify.com" required><button id="shopifyConnect" type="submit" disabled>Connect store</button></div>
-          <small id="shopifyHelp">Add Shopify credentials, a database, and an encryption key to enable connection.</small>
+          <small id="shopifyHelp">Add Shopify credentials, a database, and an encryption key to enable connection.</small><button id="shopifySync" class="sync-action" type="button" hidden>Sync customers and orders</button>
         </form>
         <details class="setup-details"><summary>Shopify app settings</summary><div class="detail-body"><p>Add this callback URL to your Shopify app:</p><code>https://newton-chat.vercel.app/auth/callback</code><p>Required variables: <b>SHOPIFY_API_KEY</b>, <b>SHOPIFY_API_SECRET</b>, <b>TOKEN_ENCRYPTION_KEY</b>, <b>FIREBASE_PROJECT_ID</b>, <b>FIREBASE_SERVICE_ACCOUNT_JSON</b>, and <b>APP_URL</b>.</p></div></details>
       </article>
 
       <article class="setup-card">
-        <div class="card-top"><span class="channel-icon whatsapp-icon">◉</span><span class="status-pill" data-status="whatsapp">Checking</span></div>
+        <div class="card-top"><span class="channel-icon whatsapp-icon">◉</span><span class="card-tools"><button class="guide-trigger" type="button" data-guide="whatsapp">Guide</button><span class="status-pill" data-status="whatsapp">Checking</span></span></div>
         <h3>WhatsApp</h3>
         <p>Authorize Meta once to discover WhatsApp business numbers and store encrypted credentials.</p>
         <p class="callout">Meta webhooks must be configured before live messages and comments appear in the inbox.</p>
       </article>
 
       <article class="setup-card">
-        <div class="card-top"><span class="channel-icon meta-icon">f</span><span class="status-pill" data-status="meta">Checking</span></div>
+        <div class="card-top"><span class="channel-icon meta-icon">f</span><span class="card-tools"><button class="guide-trigger" type="button" data-guide="meta">Guide</button><span class="status-pill" data-status="meta">Checking</span></span></div>
         <h3>Instagram &amp; Messenger</h3>
         <p>Authorize Facebook to find Pages and their linked professional Instagram accounts.</p>
         <form id="metaCredentialsForm" class="shop-form">
@@ -62,14 +62,14 @@
       </article>
 
       <article class="setup-card unavailable-card">
-        <div class="card-top"><span class="channel-icon email-icon">✉</span><span class="status-pill status-muted">Not available yet</span></div>
+        <div class="card-top"><span class="channel-icon email-icon">✉</span><span class="card-tools"><button class="guide-trigger" type="button" data-guide="email">Guide</button><span class="status-pill status-muted">Not available yet</span></span></div>
         <h3>Email</h3>
         <p>Email inbox connection and sending are not implemented yet.</p>
         <span class="card-note">Setup will appear here when an email provider is supported.</span>
       </article>
 
       <article class="setup-card unavailable-card">
-        <div class="card-top"><span class="channel-icon store-icon">⌘</span><span class="status-pill status-muted">Not available yet</span></div>
+        <div class="card-top"><span class="channel-icon store-icon">⌘</span><span class="card-tools"><button class="guide-trigger" type="button" data-guide="store-chat">Guide</button><span class="status-pill status-muted">Not available yet</span></span></div>
         <h3>Store chat</h3>
         <p>The storefront chat widget and its message transport are not implemented yet.</p>
         <span class="card-note">No code needs to be installed on your storefront yet.</span>
@@ -79,18 +79,18 @@
     <div class="section-heading optional-heading"><div><h2>Optional services</h2><p>These services add features to the inbox.</p></div></div>
     <section class="optional-grid">
       <article class="setup-card compact-card">
-        <div class="card-top"><span class="channel-icon db-icon">♙</span><span class="status-pill status-muted">Workspace access</span></div>
+        <div class="card-top"><span class="channel-icon db-icon">♙</span><span class="card-tools"><button class="guide-trigger" type="button" data-guide="agents">Guide</button><span class="status-pill status-muted">Workspace access</span></span></div>
         <h3>Agent sign-in</h3><p>Agents use Firebase email/password sign-in. Create agent accounts in Firebase Authentication and add their email addresses to the workspace allowlist.</p>
         <div class="small-requirement">Set <b>FIREBASE_WEB_API_KEY</b>, <b>RELAY_AGENT_EMAILS</b>, and <b>RELAY_ALLOWED_SHOPS</b> in Vercel. Store domains are comma-separated, without https://.</div>
       </article>
       <article class="setup-card compact-card">
-        <div class="card-top"><span class="channel-icon ai-icon">✧</span><span class="status-pill" data-status="vertex">Checking</span></div>
+        <div class="card-top"><span class="channel-icon ai-icon">✧</span><span class="card-tools"><button class="guide-trigger" type="button" data-guide="vertex">Guide</button><span class="status-pill" data-status="vertex">Checking</span></span></div>
         <h3>AI reply drafts</h3><p>Uses Vertex AI to suggest a response for an agent to review.</p>
         <a class="card-action" href="https://vercel.com/newton-f1fe/newton-chat/settings/environment-variables" target="_blank" rel="noopener">Configure in Vercel <span>↗</span></a>
         <div class="small-requirement">Required: <b>GOOGLE_CLOUD_PROJECT</b>, Google Cloud credentials, and Vertex AI access.</div>
       </article>
       <article class="setup-card compact-card database-card">
-        <div class="card-top"><span class="channel-icon db-icon">▤</span><span class="status-pill" data-status="database">Checking</span></div>
+        <div class="card-top"><span class="channel-icon db-icon">▤</span><span class="card-tools"><button class="guide-trigger" type="button" data-guide="database">Guide</button><span class="status-pill" data-status="database">Checking</span></span></div>
         <h3>Database</h3><p>Firestore stores installation state and encrypted channel tokens.</p>
         <div class="small-requirement">Set <b>FIREBASE_PROJECT_ID</b> and <b>FIREBASE_SERVICE_ACCOUNT_JSON</b> in Vercel. Database region: <b>nam5</b>.</div>
       </article>

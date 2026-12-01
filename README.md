@@ -37,3 +37,7 @@ For Vertex AI, enable Vertex AI in a Google Cloud project, provide Application D
 3. Implement permission-checked order edits, refunds, and cancellations.
 4. Add WhatsApp template management, opt-in capture, campaigns, and recovery automations.
 5. Add email and storefront chat adapters, then live service analytics.
+
+### Workspace database and menu links
+
+Firestore initializes its schema marker at version 2. Campaign and automation drafts are stored per Shopify store in `shops/{shop}/workspace_data/shared`; notification and personal workspace preferences are stored per Firebase user in `shops/{shop}/workspace_data/{uid}`. The authenticated `/api/workspace/data` route reads and writes only these supported keys. Main menu pages are addressable with URL hashes such as `/#reports`, and browser back/forward restores the selected page. Channel setup includes per-connection guides and an admin-only Shopify customer/order sync action.
