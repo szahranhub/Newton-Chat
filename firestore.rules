@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Relay accesses Firestore only through Firebase Admin in its server functions.
+    // No browser client can read or write customer and message records directly.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
